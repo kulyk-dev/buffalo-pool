@@ -56,7 +56,7 @@ summary::-webkit-details-marker{display:none}summary span{flex:1}
 summary i{flex:none;font:700 14px/1 var(--text);padding:8px 11px;border-radius:16px}
 .f{background:var(--red);color:#fff}.o{background:var(--acc);color:var(--acc-ink)}.n{background:var(--mark);color:#0a0d0b}
 .ans{display:grid;gap:14px;padding:2px 0 20px}.ans svg{max-width:300px}
-footer{color:var(--mute);font-size:15px;margin-top:30px}
+footer{color:var(--mute);font-size:15px;margin-top:30px}footer p{margin:10px 0 0}
 nav{position:fixed;inset:auto 0 0;z-index:5;background:#041711;color:var(--main-ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;box-shadow:0 -2px 0 #145540}
 nav button{min-height:54px;border:0;border-radius:16px;background:var(--main-deep)}
 nav .go{flex:0 0 58px;display:grid;place-items:center}nav .go svg{width:26px}nav .go:disabled{opacity:.35}
@@ -305,7 +305,7 @@ $('page').innerHTML=sec('hero',g.n,`<div><div class="top"><button type="button" 
 +sec('','Як грати',`${hd('Як грати','aim')}<div class="steps">${g.steps(g.R).map(s=>`<article>${s[0]}<h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('')}</div><div class="win">${bull('trophy')}<div><h3>${(g.win||['Перемога!'])[0]}</h3><p>${(g.win||[0,'Ти чемпіон столу. Даси суперникові реванш?'])[1]}</p></div></div>${g.deal}`)
 +sec('foul','Фоли',`${hd(g.ft||'Фол: хід переходить','angry')}${g.hand||HAND}${g.foul}`)
 +sec('lose',g.end[0],`${hd(g.end[1],g.eb||(k=='8-ball'?'facepalm':'shock'))}<p class="lead">${g.end[2]}</p>${g.end[3]}`)
-+sec('','Є спір?',`${hd('Є спір?','omg')}<p class="lead">Знайди свою ситуацію і натисни.</p><div class="chips"><button type="button" data-k="" aria-pressed="true">Усі</button>${keys.map(q=>`<button type="button" data-k="${q}" aria-pressed="false">${GN[q]}</button>`).join('')}</div><div id="list">${d.map(x=>`<details data-g="${x[0]}"><summary><span>${x[2]}</span><i class="${x[1]}">${x[5]||V[x[1]]}</i></summary><div class="ans"${x[4]?'':' style="grid-template-columns:1fr"'}>${x[4].replace('aria-label=""','aria-hidden="true"')}<p>${x[3]}</p></div></details>`).join('')}</div><footer><img class="logo" src="img/logo.webp" width="640" height="346" alt="Pool Hall Buffalo" loading="lazy">${g.foot||'Коротко переказано офіційні правила WPA, чинні з 21 жовтня 2026 року. На турнірі останнє слово за суддею.'}</footer>`);
++sec('','Є спір?',`${hd('Є спір?','omg')}<p class="lead">Знайди свою ситуацію і натисни.</p><div class="chips"><button type="button" data-k="" aria-pressed="true">Усі</button>${keys.map(q=>`<button type="button" data-k="${q}" aria-pressed="false">${GN[q]}</button>`).join('')}</div><div id="list">${d.map(x=>`<details data-g="${x[0]}"><summary><span>${x[2]}</span><i class="${x[1]}">${x[5]||V[x[1]]}</i></summary><div class="ans"${x[4]?'':' style="grid-template-columns:1fr"'}>${x[4].replace('aria-label=""','aria-hidden="true"')}<p>${x[3]}</p></div></details>`).join('')}</div><footer><img class="logo" src="img/logo.webp" width="640" height="346" alt="Pool Hall Buffalo" loading="lazy">${g.foot||'Коротко переказано офіційні правила WPA, чинні з 21 жовтня 2026 року. На турнірі останнє слово за суддею.'}<p>© 2026 Pool Hall Buffalo. Логотип, бик, оформлення й тексти сторінки належать клубу. Копіювати без дозволу заборонено.</p></footer>`);
 if(g.board)draw();
 secs=[...document.querySelectorAll('main section')];at=-1;
 document.querySelector('dialog .games').innerHTML=gb();
