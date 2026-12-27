@@ -23,7 +23,7 @@ section{padding:44px max(18px,env(safe-area-inset-right,0px)) 48px max(18px,env(
 .games button{flex:1 1 29%;min-height:50px;border:2px solid currentColor;border-radius:16px;background:none;font-weight:700;padding:0;font-size:clamp(14px,4.1vw,17px)}
 .games button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .st{border-radius:20px;background:var(--cloth);overflow:hidden;cursor:pointer}
-.st g.b,.st g.film{transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .3s}
+.st .b,.st .film{transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .3s}
 .st[data-s="0"] .b{opacity:0;transform:translateY(-70px)}.st[data-s="1"] .b{transition-delay:var(--d)}
 .st.mat[data-s="2"] .b{transform:translate(var(--x),var(--y))}.st[data-s="2"] .film{transform:translateY(-260px)}
 .rack{display:grid;gap:18px;margin-top:22px}
@@ -70,6 +70,11 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 dialog .games{margin-bottom:14px}#close{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--ink);border-radius:14px;background:none;font-weight:700}
 @media(min-width:760px){.hero .in,.rack,.steps,.hand{grid-template-columns:1fr 1fr}.hero .in,.hand{align-items:center}.teams ul{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ans{grid-template-columns:260px 1fr;align-items:center}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Samsung Internet у темній темі перефарбовує SVG і фони, але не чіпає canvas і рамки (див. samsung() нижче) */
+canvas.pic{display:block;width:100%;height:auto}.hero .pic{max-width:380px;margin:auto}.teams li .pic{margin-top:10px;max-width:460px}.three .pic{flex:0 0 104px;width:104px}.ans .pic{max-width:300px}
+.sam .st{position:relative;container-type:inline-size}.sam .st .pic{position:absolute;max-width:none}.sam .st .film{left:0;top:0}.sam .st[data-s="2"] .film{transform:translateY(-110%)}
+.sam #bar i{height:0;border-top:5px solid;background:none;opacity:.35}.sam #bar i.on{border-color:var(--acc);opacity:1}.sam .pl .lv i:not(.x){border:9px solid var(--acc)}
+.sam h1 mark,.sam .win{border:3px solid var(--mark)}.sam #next,.sam #menu button[aria-current=true],.sam .chips button[aria-pressed=true]{border:3px solid var(--acc)}
 </style></head><body>
 <style>
 #intro{position:fixed;inset:0;z-index:20;background:#0a0604;transition:opacity .4s}#intro[hidden]{display:none}#intro.out{opacity:0;pointer-events:none}
@@ -296,6 +301,25 @@ let cur,secs=[],at=-1;
 const gb=()=>Object.entries(G).map(([k,g])=>`<button type="button" data-game="${k}" aria-pressed="${k==cur}">${g.n}</button>`).join('');
 const bull=(k,e)=>`<picture style="display:contents"><source media="(prefers-reduced-motion:reduce)" srcset="img/${k}-s.webp"><img class="bull" src="img/${k}.webp" width="256" height="256" alt=""${e?'':' loading="lazy"'}></picture>`;
 const hd=(t,k)=>`<div class="hd"><h2>${t}</h2>${bull(k)}</div>`;
+// Samsung Internet примусово перефарбовує сторінку в темній темі й не дає це вимкнути.
+// Тому лише в ньому схеми з кулями перемальовуються на canvas: його браузер не змінює.
+const SAM=/SamsungBrowser/i.test(navigator.userAgent);if(SAM)document.documentElement.classList.add('sam');
+const paint=(s,[x,y,w,h],css,cls='')=>new Promise((ok,no)=>{
+  const st=getComputedStyle(document.documentElement),k=Math.min(devicePixelRatio||1,3)*css/w,W=Math.round(w*k),H=Math.round(h*k),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.className='pic '+cls;c.getContext('2d').drawImage(im,0,0,W,H);ok(c)};im.onerror=no;
+  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}">${s.replace(/var\((--[a-z]+)\)/g,(_,v)=>st.getPropertyValue(v).trim())}</svg>`)});
+const samsung=()=>document.querySelectorAll('#page svg[role=img]').forEach(async e=>{try{
+  const [,,w,h]=e.getAttribute('viewBox').split(' ').map(Number),css=e.getBoundingClientRect().width||300;let n;
+  if(e.matches('.st')){
+    const u=v=>`calc(${parseFloat(v)}*100cqw/${w})`,bs=[...e.querySelectorAll('.b')];
+    const film=paint(e.querySelector('.film').innerHTML,[0,0,w,h],css,'film'),bg=paint(`<rect width="${w}" height="${h}" fill="var(--cloth)"/>`,[0,0,w,h],css);
+    const balls=bs.map(async b=>{const o=b.querySelector('circle'),x=o.getAttribute('cx')-24,y=o.getAttribute('cy')-24,c=await paint(b.innerHTML,[x,y,52,52],css*52/w,'b');
+      c.style.cssText=`left:${x/w*100}%;top:${y/h*100}%;width:${52/w*100}%;--d:${b.style.getPropertyValue('--d')};--x:${u(b.style.getPropertyValue('--x'))};--y:${u(b.style.getPropertyValue('--y'))}`;return c});
+    const all=await Promise.all([bg,film,...balls]);
+    n=document.createElement('div');n.className=e.getAttribute('class');n.style.aspectRatio=w+'/'+h;n.dataset.s=e.dataset.s;n.append(...all);
+  }else n=e.closest('.teams')?await paint(`<rect x="-8" y="-8" width="${w+16}" height="${h+16}" rx="12" fill="var(--acc)"/>`+e.innerHTML,[-8,-8,w+16,h+16],css):await paint(e.innerHTML,[0,0,w,h],css);
+  if(e.hasAttribute('aria-hidden'))n.setAttribute('aria-hidden','true');else{n.setAttribute('role','img');n.setAttribute('aria-label',e.getAttribute('aria-label')||'')}
+  e.replaceWith(n)}catch{}});
 const sec=(c,n,b)=>`<section class="${c}" data-n="${n}" tabindex="-1"><div class="in">${b}</div></section>`;
 const show=k=>{cur=k;const g=G[k],mat=k=='9-ball',d=[...g.D,...D.filter(x=>mat||x[0]!='p')],keys=['r','g','v','t','p'].filter(q=>d.some(x=>x[0]==q)),H=mat?[['Поклади підкладку',g.how[0]],['Постав кулі в отвори',g.how[1]],['Розбий і забери підкладку','Щойно на ній немає куль. Поклади подалі від столу.']]:[['Поклади трикутник',g.how[0]],['Заповни кулями',g.how[1]],['Притисни й зніми','Кулі мають щільно торкатися, перша стоїть на мітці. Зніми трикутник до розбою.']];
 $('page').innerHTML=sec('hero',g.n,`<div><div class="top"><button type="button" id="again" aria-label="Pool Hall Buffalo, показати заставку"><img class="logo" src="img/logo.webp" width="640" height="346" alt=""></button>${bull('cool',1)}</div><div class="games">${gb()}</div><h1>${g.h}</h1><p class="lead">${g.lead}</p></div><div>${big(g.R)}</div>`)
@@ -310,7 +334,7 @@ if(g.board)draw();
 secs=[...document.querySelectorAll('main section')];at=-1;
 document.querySelector('dialog .games').innerHTML=gb();
 $('bar').innerHTML=secs.map(()=>'<i></i>').join('');
-$('menu').innerHTML=secs.map((s,i)=>`<button type="button" data-go="${i}">${i?s.dataset.n:'Початок'}</button>`).join('');spy()};
+$('menu').innerHTML=secs.map((s,i)=>`<button type="button" data-go="${i}">${i?s.dataset.n:'Початок'}</button>`).join('');spy();if(SAM)samsung()};
 // ---- табло родео
 let Rd=null,past=[];
 const fresh=n=>({p:Array.from({length:n},(_,i)=>({n:'Гравець '+(i+1),l:3})),c:0,pick:false});
