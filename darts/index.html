@@ -92,7 +92,7 @@ footer a{color:var(--acc)}.sam #pts{border:3px solid var(--mark)}
 {
 // ЩОБ СХОВАТИ ГРУ, впишіть сюди її ключ, наприклад: ['701','killer']
 // Ключі: 170, 301, 501, 701, cricket, clock, shanghai, bobs27, 121, killer
-const HIDE=['701']; // 701 немає серед кнопок планшета, її можна набрати вручну
+const HIDE=['701','cricket','clock','shanghai','bobs27','121','killer']; // на планшеті є тільки X01 (170, 301, 501). Щоб повернути гру, прибери її ключ зі списку
 
 const $=i=>document.getElementById(i),Y='#ffe21a',FF='font-family="Inter,sans-serif"';
 const svg=(w,h,s,t)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}">${s}</svg>`;
