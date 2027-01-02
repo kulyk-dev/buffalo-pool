@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Дартс: правила</title>
+<meta name="description" content="Правила дартсу Pool Hall Buffalo: 501, 301, 701, крикет, по колу, шанхай, Bob’s 27, 121 і кілер.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+/* Фірмовий стиль: кольори та шрифти змінюються тільки тут */
+:root{color-scheme:dark;--bg:#062219;--ink:#fff;--card:#0e3b2b;--mute:#a9c9bb;
+--main:#0b3a2a;--main-ink:#fff;--main-deep:#145540;--acc:#b9ee3c;--acc-ink:#07140d;--mark:#ffed00;--red:#d8232a;--night:#07090a;--cloth:#12996c;--wood:#2b1710;
+--head:Inter,system-ui,sans-serif;--text:Inter,system-ui,sans-serif}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../img/inter-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../img/inter-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+2215}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--text);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;font-weight:900}h1,h2{text-transform:uppercase;letter-spacing:-.01em}h1 mark{display:inline-block;margin-top:.14em;padding:.06em .22em;background:var(--mark);color:#0a0d0b}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.logo{display:block;width:min(56%,300px);height:auto}.bull{display:block;flex:none;width:clamp(112px,33vw,190px);height:auto}.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.win{display:flex;align-items:center;gap:14px;margin-top:34px;padding:12px 18px 12px 10px;border-radius:20px;background:var(--mark);color:#0a0d0b}.win p{margin-top:6px}footer .logo{width:190px;margin-bottom:16px}h1{font-size:clamp(34px,10.4vw,68px);line-height:1}h2{font-size:clamp(25px,7vw,44px)}h3{font-size:19px;font-weight:700}
+p{margin:0}svg{display:block;width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+section{padding:44px max(18px,env(safe-area-inset-right,0px)) 48px max(18px,env(safe-area-inset-left,0px))}
+.in{max-width:1000px;margin:auto}.lead{margin-top:12px;max-width:56ch}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}section:focus{outline:0}
+.hero{background:radial-gradient(circle at 50% 68%,#1a7a58,#0b3a2a 52%,#062219);color:var(--main-ink);padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:36px}
+.hero .in{display:grid;gap:22px}.hero svg{max-width:380px;margin:auto}
+.games{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.games button{flex:1 1 29%;min-height:50px;border:2px solid currentColor;border-radius:16px;background:none;font-weight:700;padding:0;font-size:clamp(14px,4.1vw,17px)}
+.games button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.st{border-radius:20px;background:var(--cloth);overflow:hidden;cursor:pointer}
+.st .b,.st .film{transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .3s}
+.st[data-s="0"] .b{opacity:0;transform:translateY(-70px)}.st[data-s="1"] .b{transition-delay:var(--d)}
+.st.mat[data-s="2"] .b{transform:translate(var(--x),var(--y))}.st[data-s="2"] .film{transform:translateY(-260px)}
+.rack{display:grid;gap:18px;margin-top:22px}
+.how{display:grid;gap:8px;align-content:start}
+.how button{text-align:left;background:var(--card);border:3px solid transparent;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.35}
+.how button b{display:block;font-size:18px}.how button[aria-pressed=true]{border-color:var(--acc)}
+.teams{background:var(--acc);color:var(--acc-ink)}.teams ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:22px}.teams li svg{margin-top:10px;max-width:460px}.teams p{margin-top:10px}
+.steps{display:grid;gap:34px;margin-top:24px}.steps h3{margin:14px 0 6px;font-size:21px}
+.deal{margin-top:34px;background:var(--card);border-radius:20px;padding:20px}.deal p{margin-top:8px}
+.board{margin-top:20px;background:var(--card);border-radius:20px;padding:14px}
+.pl{display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 10px;border:3px solid transparent;border-radius:14px}
+.pl.cur{border-color:var(--acc)}.pl.off{opacity:.45}.pl input{flex:1;height:44px;font:700 17px var(--text);color:inherit;background:none;border:0;border-bottom:2px solid rgb(255 255 255/.25);border-radius:0;padding:0 4px}
+.pl .lv{display:flex;gap:4px;flex:none;align-items:center;justify-content:flex-end;min-height:44px;min-width:60px;padding:0;border:0;background:none}.pl .lv i{width:18px;height:18px;border-radius:50%;background:var(--acc)}.pl .lv i.x{background:none;border:2px solid rgb(255 255 255/.35)}
+.pl .hit{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
+.say{margin:12px 4px;font-weight:700;font-size:19px;min-height:27px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}.act button{min-height:60px;border:0;border-radius:16px;font-weight:700;line-height:1.2;padding:6px}.act button:disabled{opacity:.35}
+.act .a1{background:var(--acc);color:var(--acc-ink)}.act .a2{background:var(--red);color:#fff}.act .a3{background:var(--night);color:#fff}.act .a4{background:var(--mark);color:#0a0d0b}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sub button{flex:1 1 40%;min-height:46px;border:2px solid rgb(255 255 255/.5);border-radius:14px;background:none;font-weight:600;font-size:16px}.sub button:disabled{opacity:.35}
+.foul{background:var(--red);color:#fff}.lose{background:var(--night);color:#fff}.lose .grid b{color:var(--acc)}
+.hand{display:grid;gap:14px;margin-top:20px;background:var(--bg);color:#fff;border-radius:20px;padding:16px}.hand p{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-top:28px}
+.grid b{display:block;margin-top:9px;line-height:1.25}.grid span{display:block;font-size:15px;line-height:1.35;margin-top:3px}
+.three{display:flex;align-items:center;gap:16px;margin-top:30px;background:var(--night);border-radius:20px;padding:18px}.three svg{flex:0 0 104px;width:104px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.chips button{font-weight:600;font-size:16px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details{border-bottom:2px solid var(--card)}
+summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0;cursor:pointer;font-weight:600;line-height:1.25;list-style:none}
+summary::-webkit-details-marker{display:none}summary span{flex:1}
+summary i{flex:none;font:700 14px/1 var(--text);padding:8px 11px;border-radius:16px}
+.f{background:var(--red);color:#fff}.o{background:var(--acc);color:var(--acc-ink)}.n{background:var(--mark);color:#0a0d0b}
+.ans{display:grid;gap:14px;padding:2px 0 20px}.ans svg{max-width:300px}
+footer{color:var(--mute);font-size:15px;margin-top:30px}footer p{margin:10px 0 0}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#041711;color:var(--main-ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;box-shadow:0 -2px 0 #145540}
+nav button{min-height:54px;border:0;border-radius:16px;background:var(--main-deep)}
+nav .go{flex:0 0 58px;display:grid;place-items:center}nav .go svg{width:26px}nav .go:disabled{opacity:.35}
+#next{background:var(--acc);color:var(--acc-ink)}
+#now{flex:1;padding:6px 14px;text-align:left;font-weight:700;line-height:1.2}
+#now span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{display:flex;gap:4px;margin-top:8px}#bar i{flex:1;height:5px;border-radius:3px;background:rgb(255 255 255/.35)}#bar i.on{background:var(--acc)}
+dialog{border:0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+#menu{display:grid;gap:6px}#menu button{min-height:52px;border:0;border-radius:14px;background:var(--card);text-align:left;padding:0 16px;font-weight:600}#menu button[aria-current=true]{background:var(--acc);color:var(--acc-ink)}
+dialog .games{margin-bottom:14px}#close{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--ink);border-radius:14px;background:none;font-weight:700}
+@media(min-width:760px){.hero .in,.rack,.steps,.hand{grid-template-columns:1fr 1fr}.hero .in,.hand{align-items:center}.teams ul{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ans{grid-template-columns:260px 1fr;align-items:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Samsung Internet у темній темі перефарбовує SVG і фони, але не чіпає canvas і рамки (див. samsung() нижче) */
+canvas.pic{display:block;width:100%;height:auto}.hero .pic{max-width:380px;margin:auto}.teams li .pic{margin-top:10px;max-width:460px}.three .pic{flex:0 0 104px;width:104px}.ans .pic{max-width:300px}
+.sam .st{position:relative;container-type:inline-size}.sam .st .pic{position:absolute;max-width:none}.sam .st .film{left:0;top:0}.sam .st[data-s="2"] .film{transform:translateY(-110%)}
+.sam #bar i{height:0;border-top:5px solid;background:none;opacity:.35}.sam #bar i.on{border-color:var(--acc);opacity:1}.sam .pl .lv i:not(.x){border:9px solid var(--acc)}
+.sam h1 mark,.sam .win{border:3px solid var(--mark)}.sam #next,.sam #menu button[aria-current=true],.sam .chips button[aria-pressed=true]{border:3px solid var(--acc)}
+/* Тільки дартс */
+#bd{cursor:pointer;align-self:start}#pts{background:var(--mark);color:#0a0d0b;border-radius:16px;padding:12px 16px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:14px;min-height:72px}#pts b{font-size:40px;font-weight:900;line-height:1}
+.ways{display:grid;gap:8px;margin-top:12px}.ways p{margin:0;display:flex;gap:14px;align-items:center;font-weight:600}.ways b{flex:0 0 64px;text-align:center;border-radius:10px;padding:6px 0;background:var(--acc);color:var(--acc-ink);font-weight:900}
+footer a{color:var(--acc)}.sam #pts{border:3px solid var(--mark)}
+</style></head><body>
+<main id="page"></main>
+<nav aria-label="Блоки сторінки">
+<button class="go" id="prev" type="button" aria-label="Попередній блок"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
+<button id="now" type="button" aria-haspopup="dialog"><span id="name"></span><div id="bar"></div></button>
+<button class="go" id="next" type="button" aria-label="Наступний блок"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
+</nav>
+<dialog id="sheet" aria-label="Перейти до блоку"><div class="games"></div><div id="menu"></div><button id="close" type="button">Закрити</button></dialog>
+<script>
+{
+// ЩОБ СХОВАТИ ГРУ, впишіть сюди її ключ, наприклад: ['701','killer']
+// Ключі: 501, 301, 701, cricket, clock, shanghai, bobs27, 121, killer
+const HIDE=[];
+
+const $=i=>document.getElementById(i),Y='#ffe21a',FF='font-family="Inter,sans-serif"';
+const svg=(w,h,s,t)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${t}">${s}</svg>`;
+const tx=(x,y,t,s=12,c='#fff',a='middle',w=800)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" ${FF}>${t}</text>`;
+// ---- мішень. Зони: S20 D20 T20 (одинарна, подвійна, потрійна), N20 увесь сектор, B бул 50, O зовнішній бул 25, самі S D T: усі такі
+const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],R={b:.085,o:.17,t0:.41,t1:.51,d0:.71,d1:.81};
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)].map(v=>v.toFixed(2)).join(' ');
+const arc=(cx,cy,r0,r1,i)=>{const a=(i*18-99)*Math.PI/180,b=a+Math.PI/10;
+  return `M${pol(cx,cy,r1,a)}A${r1} ${r1} 0 0 1 ${pol(cx,cy,r1,b)}L${pol(cx,cy,r0,b)}A${r0} ${r0} 0 0 0 ${pol(cx,cy,r0,a)}Z`};
+const RG=[['S',R.o,R.t0],['T',R.t0,R.t1],['S',R.t1,R.d0],['D',R.d0,R.d1]];
+const bd=(cx,cy,r,H=[],o={})=>{
+  let s=`<circle cx="${cx+r*.03}" cy="${cy+r*.05}" r="${r}" fill="#000" opacity=".3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0b0d12"/>`,on='';
+  N.forEach((n,i)=>{for(const [k,a,b] of RG){const p=arc(cx,cy,r*a,r*b,i);
+    s+=`<path d="${p}" fill="${k=='S'?(i%2?'#f6e7c1':'#1d2228'):(i%2?'#14a673':'#e5262b')}" stroke="#0b0d12" stroke-width="${r*.008}"/>`;
+    if(H.some(h=>h==k||h==k+n||h=='N'+n))on+=`<path d="${p}" fill="${Y}" stroke="#0b0d12" stroke-width="${r*.012}"/>`}});
+  const c=(k,f)=>`<circle cx="${cx}" cy="${cy}" r="${r*R[k]}" fill="${f}" stroke="#0b0d12" stroke-width="${r*.012}"/>`;
+  s+=c('o','#14a673')+c('b','#e5262b');
+  if(H.length)s+=`<circle cx="${cx}" cy="${cy}" r="${r*R.d1}" fill="#0b0d12" opacity=".58"/>`+on+(H.includes('O')?c('o',Y)+(H.includes('B')?'':c('b','#5c1518')):'')+(H.includes('B')?(H.includes('O')?'':c('o','#0c4a35'))+c('b',Y):'');
+  if(!o.bare)N.forEach((n,i)=>{const a=(i*18-90)*Math.PI/180,q=H.some(h=>h.slice(1)==n);
+    s+=tx(cx+r*.905*Math.cos(a),cy+r*.905*Math.sin(a)+r*.045,n,r*(q?.15:.125),q?Y:'#fff')});
+  return s};
+const at=(cx,cy,r,z)=>{if(z=='B')return[cx,cy];if(z=='O')return[cx+r*.1,cy+r*.08];
+  const a=(N.indexOf(+z.slice(1))*18-90)*Math.PI/180,q=r*({S:.61,T:.46,D:.76,N:.61,X:.9}[z[0]]);return[cx+q*Math.cos(a),cy+q*Math.sin(a)]};
+// дротик: вістря в точці x,y
+const dt=(x,y,k=1,c='#1a4fe0',a=38)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M0 0H9" stroke="#cfd6dc" stroke-width="1.6" stroke-linecap="round"/><rect x="8" y="-2.7" width="14" height="5.4" rx="2.2" fill="#8d99a6" stroke="#0b0d12" stroke-width="1"/><path d="M12-2.4V2.4M15-2.4V2.4M18-2.4V2.4" stroke="#0b0d12" stroke-width=".8"/><rect x="22" y="-1.3" width="9" height="2.6" fill="#fff" stroke="#0b0d12" stroke-width=".7"/><path d="M29 0L34-7.5H44L41 0L44 7.5H34Z" fill="${c}" stroke="#0b0d12" stroke-width="1.1" stroke-linejoin="round"/><path d="M29 0H41" stroke="#0b0d12" stroke-width=".9"/></g>`;
+const DC=['#1a4fe0','#ff7a1a','#6b2fb3'];
+const L=(x,y,X,Z,c='#fff',d='')=>{const a=Math.atan2(Z-y,X-x),p=(t,l)=>`${X-Math.cos(a+t)*l} ${Z-Math.sin(a+t)*l}`;
+  return `<path d="M${x} ${y}L${p(0,4)}" stroke="${c}" stroke-width="2.4" stroke-dasharray="${d}" fill="none"/><path d="M${X} ${Z}L${p(.5,8)}L${p(-.5,8)}Z" fill="${c}"/>`};
+// сцена: мішень ліворуч з дротиками, праворуч текст [текст, розмір, колір]
+const T=(H,darts,lines,t,o)=>{const h=lines.reduce((a,l)=>a+(l[1]||12)*1.25,0);let y=56-h/2;
+  return svg(200,112,`<rect width="200" height="112" rx="13" fill="var(--cloth)"/>${bd(56,56,50,H,o)}${darts.map((z,i)=>dt(...at(56,56,50,z),.72,DC[i%3],[40,18,62][i%3])).join('')}${lines.map(l=>{const q=l[1]||12;y+=q*1.25;return tx(152,(y-q*.3).toFixed(1),l[0],q,l[2])}).join('')}`,t)};
+const BG='<rect width="120" height="84" rx="12" fill="var(--cloth)"/>';
+const K=(s,t)=>svg(120,84,BG+s,t);
+const KB=(H,darts,txt='')=>bd(44,42,37,H)+darts.map((z,i)=>dt(...at(44,42,37,z),.6,DC[i%3],[40,18,62][i%3])).join('')+txt;
+const kt=(a,b,c=Y)=>tx(100,a&&b?38:50,a,a.length>3?10:17)+(b?tx(100,60,b,b.length>3?12:17,c):'');
+const X=(x,y,r=8)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="${Y}" stroke-width="4.5" stroke-linecap="round"/>`;
+const shoe=(x,y,a=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M-2-22H12V-8Q26-6 28 3H-2Z" fill="#fff"/><rect x="-3" y="3" width="32" height="5" rx="2.5" fill="${Y}"/><path d="M12-9l6 3M10-5l6 3" stroke="#0b0d12" stroke-width="1.6"/></g>`;
+const arm=(x,y,a=-35)=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="#f2b48c"><rect x="-8" y="0" width="17" height="19" rx="6"/><rect x="-8" y="-13" width="4.6" height="19" rx="2.3"/><rect x="-3.2" y="-17" width="4.6" height="22" rx="2.3"/><rect x="1.6" y="-15" width="4.6" height="20" rx="2.3"/><rect x="7" y="2" width="4.6" height="12" rx="2.3" transform="rotate(28 9 8)"/><rect x="-10" y="17" width="21" height="26" rx="3" fill="#0b0d12"/></g>`;
+const cell=a=>'<div class="grid">'+a.map(([s,b,t])=>`<div>${K(s,b)}<b>${b}</b><span>${t}</span></div>`).join('')+'</div>';
+const pic=(H,t)=>svg(230,120,bd(60,60,56,H)+tx(174,70,t,t.length>4?22:34,'#07140d','middle',900),t);
+const li=(h,s,p)=>`<li><h3>${h}</h3>${s}<p>${p}</p></li>`;
+
+// ---- спільне для всіх ігор
+const LINE=`<div class="hand"><div>${svg(200,112,`<rect width="200" height="112" rx="13" fill="var(--cloth)"/><rect y="96" width="200" height="16" fill="var(--wood)"/><rect x="18" y="14" width="7" height="40" rx="3" fill="#0b0d12"/><rect x="25" y="18" width="3" height="32" fill="#e5262b"/>${dt(28,34,.7,'#1a4fe0',4)}<path d="M38 36V94" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3"/>${tx(60,68,'1,73 м',11)}<path d="M28 90H150" stroke="${Y}" stroke-width="1.8"/><path d="M150 84V98" stroke="${Y}" stroke-width="4"/>${tx(96,86,'2,37 м',11,Y)}<g transform="translate(186 92) scale(-1 1)">${shoe(4,0,0,1)}</g>`,'Від мішені до лінії 2,37 метра, центр мішені на висоті 1,73 метра')}</div><div><h3>Де стояти</h3><p>За лінією, за <b>2,37 м</b> від мішені. Нахилятися вперед можна, заступати за лінію ні.</p></div></div>`;
+const FOUL=cell([
+[KB([],[])+`<path d="M44 42Q84 20 92 58" stroke="#fff" stroke-width="2.2" stroke-dasharray="4 4" fill="none"/>`+dt(92,64,.7,'#ff7a1a',60),'Дротик відскочив','Або впав із мішені. Перекидати не можна.'],
+[`<path d="M70 12V76" stroke="${Y}" stroke-width="5"/>`+shoe(54,60)+tx(26,40,'лінія',12),'Заступив за лінію','Нога має бути за лінією, доки кидаєш.'],
+[bd(30,42,56,[],{bare:1})+dt(40,40,.9,'#1a4fe0',0)+dt(80,40,.9,'#ff7a1a',0),'Дротик у дротику','Вістря не торкається мішені: нуль очок.'],
+[KB([],['X3','X16'],kt('0')),'Повз зони очок','Чорне кільце з цифрами нічого не дає.'],
+[KB([],['S20','S5'])+arm(92,52),'Торкнувся дротика','Забрав чи поправив дротик у мішені: підхід закінчено.'],
+[[0,1,2,3].map(i=>dt(14,20+i*15,.9,i>2?'#8d99a6':DC[i],0)).join('')+X(84,65,7),'Четвертий дротик','За один підхід кидаємо тільки три.']]);
+const tab=(c,a,b='')=>`<rect x="14" y="12" width="92" height="60" rx="8" fill="#0b0d12"/><rect x="20" y="18" width="80" height="48" rx="4" fill="${c}"/>${tx(60,b?42:47,a,b?15:13,'#07140d','middle',900)}${b?tx(60,57,b,11,'#07140d'):''}`;
+const SCO=`<p class="lead">Камери Scolia бачать дротики й рахують очки самі. Тобі лишається кидати.</p>`+cell([
+[tab('#fff','501')+arm(92,64,-25),'Обери гру','На планшеті: гра, гравці, тип фінішу. Потім старт.'],
+[tab('#b9ee3c','Throw','кидай'),'Світиться Throw','Кидай три дротики. Інакше система їх не побачить.'],
+[tab('#ffed00','Takeout','забирай'),'Світиться Takeout','Забери всі дротики й відійди. Дочекайся знову Throw.'],
+[tab('#fff','20','→ 60')+arm(92,64,-25),'Рахунок не той?','Торкнись плитки з неправильним кидком і виправ.']])
++`<div class="deal"><h3>Не заважай камерам</h3><p>Поки суперник кидає, стій позаду нього. Не чіпай мішень і світло навколо неї.</p></div>`;
+const V={f:'Не рахується',o:'Можна',n:'Залежить'},GN={g:'Гра',k:'Кидок',p:'Планшет'};
+// [група, тип, питання, відповідь, схема, своя позначка]
+const D=[
+['k','f','Дротик упав, поки я йшов до мішені','За правилами він має втриматися, доки ти його не забереш. Упав раніше: нуль. Планшет міг уже зарахувати кидок, тоді виправте рахунок.',''],
+['k','o','Цілився в одне, влучив в інше','Рахується те, куди влучив. Називати кидок не треба.','','Рахується'],
+['k','n','Дротик на межі двох секторів','Дивись, з якого боку дротинки зайшло вістря. Той сектор і рахуємо. Дротик до цього не витягай.',K(bd(60,118,108,['T20'])+dt(58,69,1,'#1a4fe0',30),''),'Де вістря'],
+['p','n','Планшет порахував неправильно','Торкнись плитки з кидком і вибери правильний. Виправляє той, хто створив гру, і тільки останній підхід гравця.','','Виправте'],
+['p','n','Дротик відскочив, а система мовчить','Так і має бути: вона сама допише нуль, коли забереш решту дротиків.','','Чекай'],
+['p','n','Забрав дротики, а досі Takeout','Перевір, що мішень порожня і ніхто не закриває камери. Не допомогло: поклич адміністратора.','','Чекай']];
+
+// ---- 301 / 501 / 701
+const OUT={
+ s:['Одинарний фініш','будь-яке влучання','S,D,T,B,O','Straight out. Останній дротик може влучити куди завгодно, аби вийшов рівно нуль.'],
+ d:['Подвійний фініш','подвійне або бул','D,B','Double out. Останній дротик тільки в зовнішнє вузьке кільце або в червоний центр.'],
+ m:['Майстер-фініш','подвійне, потрійне, бул','D,T,B','Master out. Останній дротик у будь-яке вузьке кільце або в червоний центр.']};
+const x01=(n,k,lead,foot)=>{const o=OUT[k],rest=n-85,one=k=='s';
+ const fin={s:['S17',17,'одинарна 17'],d:['D20',40,'подвійна 20'],m:['T19',57,'потрійна 19']}[k];
+ const ways={s:['180','T20 T20 T20','100','T20 D20','60','T20','20','20'],d:['170','T20 T20 Bull','100','T20 D20','60','20 D20','32','D16'],m:['180','T20 T20 T20','100','T20 D20','60','T20','32','D16']}[k];
+ return {n:''+n,h:`${n} <mark>за хвилину</mark>`,lead,H:o[2].split(','),foot,
+ mid:['Фініш',`${o[0]}`,`<p class="lead">У цій грі закінчуємо так. Хочете інакше? Домовтесь і виберіть тип фінішу перед стартом.</p><ul>${[k,...'sdm'.replace(k,'')].map((q,i)=>li((i?'':'★ ')+OUT[q][0],pic(OUT[q][2].split(','),{s:'×1 ×2 ×3',d:'×2',m:'×2 ×3'}[q]),OUT[q][3])).join('')}</ul>`],
+ steps:[[T(['B'],['B'],[['ближче',13],['до центру',13],['починає',13,Y]],'Дротик у центрі мішені'),'Розіграй перший хід','Кожен кидає один дротик у центр. Хто ближче, той починає.'],
+ [T(['S20','T20','S5'],['S20','T20','S5'],[['20+60+5',13],['= 85',18],[`${n} → ${rest}`,15,Y]],'Три дротики: 20, потрійна 20 і 5'),'Кинь три дротики',`Їхню суму віднімаємо від рахунку. Було ${n}, накидав 85, лишилось ${rest}. Хід переходить.`],
+ [T(['T20'],['T20','T20','T20'],[['3 × 60',14],['180!',30,Y]],'Три дротики в потрійній 20'),'Цілься в потрійну 20','Це найдорожче місце на мішені: 60 очок. Три такі дротики дають 180, максимум за підхід.'],
+ [T([fin[0]],[fin[0]],[['лишилось '+fin[1],11],[fin[0].replace('S',''),26,Y],['→ 0',18]],`Лишилось ${fin[1]}, влучання: ${fin[2]}`),'Вийди рівно в нуль',`Лишилось ${fin[1]}? Твоя ціль: ${fin[2]}. Хто перший дійшов до нуля, той виграв.`]],
+ deal:`<div class="deal"><h3>Шпаргалка: чим закрити</h3><div class="ways">${[0,2,4,6].map(i=>`<p><b>${ways[i]}</b>${ways[i+1]}</p>`).join('')}</div><p>T: потрійне, D: подвійне, Bull: червоний центр.</p></div>`,
+ end:['Перебір','Перебір: підхід згорів','Рахунок повертається до того, що був перед цим підходом. Хід переходить.',cell([
+ [KB(['S20'],['S20'],kt('10−20','<0')),'Набрав забагато','Лишалось 10, а влучив у 20.'],
+ one?[KB(['S1'],['S1'],kt('1','→ 0')),'Лишилась 1? Це ще не все','Влуч в одинарну 1 і виграєш.']:[KB(['S19'],['S19'],kt('20','→ 1')),'Лишилась одиниця','Закрити її нічим, тому це теж перебір.'],
+ one?[KB(['S5'],['S5'],kt('5','→ 0')),'Рівно нуль','Це не перебір, а перемога.']:[KB(['S20'],['S20'],kt('20','→ 0')),'Нуль, але не тим',k=='d'?'Закрив одинарним. Треба подвійним.':'Закрив одинарним. Треба подвійним або потрійним.'],
+ [KB(['S20','S15'],['S20','S15'],kt('30','→ 30')),'Згорає весь підхід','Було 30. Влучив 20, потім 15. Знову 30.']])],
+ D:[['g','o','Закрив першим дротиком','Гру закінчено, решту дротиків не кидай. Суперник не відповідає.','','Перемога'],
+ k=='d'?['g','n','Бул закриває гру?','Червоний центр (50) так: він рахується як подвійне 25. Зелене кільце (25) ні.',K(KB(['B'],['B'],kt('50','✓')),''),'Тільки 50']
+ :k=='m'?['g','n','Бул закриває гру?','Червоний центр (50) так. Зелене кільце (25) за правилами сталевого дартсу ні: це одинарне.',K(KB(['B'],['B'],kt('50','✓')),''),'Тільки 50']
+ :['g','o','Бул закриває гру?','Так. І 50, і 25, якщо рівно стільки лишилось.',K(KB(['B','O'],['B'],kt('50','25')),''),'Так'],
+ ['g','n','Яке найбільше можна закрити за підхід?',k=='d'?'170: потрійна 20, потрійна 20 і бул.':'180: три потрійні 20.','',k=='d'?'170':'180'],
+ ['g','n','За скільки дротиків можна виграти?',{501:'Ідеальна гра: 9 дротиків. Її показують по телевізору.',301:'Найменше: 6 дротиків, тобто два підходи.',701:'Найменше: 12 дротиків, тобто чотири підходи.'}[n],'',{501:'9',301:'6',701:'12'}[n]],
+ ['g','n','Що таке лег і сет?','Лег: одна гра до нуля. Сет: кілька легів. Скільки їх грати, домовтесь до старту.','','Формат'],
+ ['g','n','Що таке Double in?','Рахунок починає зменшуватись лише після першого влучання в подвійне. Це окреме налаштування, у звичайній грі його немає.','','Варіант']]}};
+const WDF='Коротко переказано правила Всесвітньої федерації дартсу (WDF, редакція 20). ';
+const CLUB='Єдиних офіційних правил WDF для цієї гри немає. Тут поширені клубні правила. Якщо планшет рахує інакше, грайте так, як на планшеті. ';
+
+// три позначки крикету
+const mk=(x,y,k,c='#07140d',z=1)=>`<g transform="translate(${x*(1-z)} ${y*(1-z)}) scale(${z})" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M${x-11} ${y+11}L${x+11} ${y-11}"/>${k>1?`<path d="M${x-11} ${y-11}L${x+11} ${y+11}"/>`:''}${k>2?`<circle cx="${x}" cy="${y}" r="20"/>`:''}</g>`;
+const chips=(a,cur)=>svg(230,Math.ceil(a.length/7)*33+2,a.map((n,i)=>{const x=17+i%7*32.5,y=17+Math.floor(i/7)*33,q=i<cur?'#0b3a2a':i==cur?'#ffed00':'#fff';
+  return `<circle cx="${x}" cy="${y}" r="14.5" fill="${q}" stroke="#07140d" stroke-width="2"/>`+tx(x,y+4.5,i<cur?'✓':n,String(n).length>2?9:13,i<cur?'#fff':'#07140d')}).join(''),'Черга: '+a.join(', '));
+const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+
+const G={
+'501':x01(501,'d','Класика, яку показують по телевізору. Починаєш із 501 і збиваєш рахунок рівно до нуля. Останній дротик: тільки подвійне.',WDF),
+'301':x01(301,'s','Швидка гра для першого разу. Починаєш із 301 і збиваєш рахунок рівно до нуля. Закінчуй будь-яким влучанням.',WDF+'Одинарний фініш: спрощений варіант для друзів, на турнірах WDF закінчують подвійним. '),
+'701':x01(701,'m','Довга гра для команд два на два або сильних суперників. Починаєш із 701. Останній дротик: подвійне або потрійне.',WDF+'Майстер-фініш беруть з електронного дартсу, на турнірах WDF 701 закінчують подвійним. '),
+cricket:{n:'Крикет',h:'Крикет <mark>за хвилину</mark>',lead:'Захопи числа від 15 до 20 і бул. На захоплених набирай очки, поки суперник їх не закрив.',H:['N15','N16','N17','N18','N19','N20','B','O'],foot:CLUB,
+ mid:['Позначки','Три влучання: число твоє',`<ul>${[['Одинарне: 1 позначка',1],['Подвійне: 2 позначки',2],['Потрійне: 3, одразу закрив',3]].map(([h,k])=>li(h,svg(230,120,bd(60,60,56,[['S20','D20','T20'][k-1]])+mk(174,60,k),h),['Зелене кільце була теж дає одну.','Червоний центр була теж дає дві.','Один влучний дротик, і число закрите.'][k-1])).join('')}</ul>`],
+ steps:[[T(['N15','N16','N17','N18','N19','N20','B','O'],[],[['15 16 17',14],['18 19 20',14],['+ бул',16,Y]],'Виділено числа від 15 до 20 і бул'),'Цілься тільки сюди','Грають лише 15, 16, 17, 18, 19, 20 і бул. Порядок будь-який. Інші числа не дають нічого.'],
+ [T(['N19'],['S19','D19'],[['1 + 2 = 3',14],['19',20],['закрито',14,Y]],'Одинарне і подвійне влучання в 19'),'Закрий число','Набери три позначки. Тепер число твоє.'],
+ [T(['T19'],['T19'],[['19 твоє',13],['+57',30,Y]],'Дротик у потрійній 19'),'Набирай очки','Число закрив ти, а суперник ще ні? Кожне нове влучання дає тобі очки.'],
+ [T(['N15','N16','N17','N18','N19','N20','B','O'],[],[['закрив усе',12],['+ очок',12],['не менше',14,Y]],'Усі числа закриті'),'Закрий усе першим','Виграє той, хто закрив усі числа й бул та має не менше очок, ніж суперник.']],
+ deal:'<div class="deal"><h3>Проста тактика</h3><p>Почни з 20 і 19: вони найдорожчі. Відстаєш за очками? Спершу добирай на своїх числах, потім закривай нові.</p></div>',
+ end:['Без очок','Влучив, а очок немає','Так буває в чотирьох випадках.',cell([
+ [KB(['N20'],['S20'],mk(101,42,3,'#fff',.72)),'Закрили обоє','Число вийшло з гри. Очок ніхто не набирає.'],
+ [KB(['N7'],['S7'],kt('0')),'Число від 1 до 14','У крикеті вони не грають.'],
+ [KB(['N18'],['S18'],mk(101,42,1,'#fff',.72)),'Ще не закрив','Перші три влучання тільки закривають число.'],
+ [KB(['B','O'],[],kt('50','<60')),'Закрив усе, а очок менше','Гра триває, доки не наздоженеш.']])],
+ D:[['g','n','Мав дві позначки і влучив потрійне','Одна закриває число, ще дві дають очки, якщо суперник його не закрив. Для 20 це +40.','','+2 рази'],
+ ['g','n','Скільки дає бул?','Зелене кільце: 1 позначка і 25 очок. Червоний центр: 2 позначки і 50 очок.',K(KB(['B','O'],['B'],kt('25','50')),''),'25 і 50'],
+ ['g','n','Що таке Cut Throat?','Варіант для трьох і більше. Очки пишуть не тобі, а суперникам, які не закрили число. Виграє той, хто закрив усе і має найменше очок.','','Варіант'],
+ ['g','n','Random і Hidden Cricket','Random: числа для гри випадкові. Hidden: числа сховані, їх відкривають влучанням. Решта як у звичайному крикеті.','','Варіант'],
+ ['g','o','Можна закривати не по черзі?','Так. Починай з будь-якого числа і перемикайся коли хочеш.','']]},
+clock:{n:'По колу',h:'По колу <mark>за хвилину</mark>',lead:'Around the Clock. Влучай по черзі: 1, 2, 3 і так до 20, потім бул. Хто перший, той виграв.',H:['N1'],foot:CLUB,
+ mid:['Черга','Тільки по порядку',`<ul><li>${chips([...seq(1,20),'бул'],4)}<p>Жовте: твоя ціль зараз. Наступне число відкриється, щойно влучиш.</p></li></ul>`],
+ steps:[[T(['N1'],['S1'],[['ціль',13],['1',34,Y]],'Дротик у секторі 1'),'Почни з одиниці','Підходить будь-яка частина сектора.'],
+ [T(['N2','N3'],['S2','S3'],[['2 ✓ 3 ✓',15],['далі 4',18,Y]],'Дротики в секторах 2 і 3'),'Влучив? Одразу далі','За один підхід можна пройти до трьох чисел.'],
+ [T(['N4'],['S18','S13','S1'],[['ціль 4',15],['стоїмо',18,Y]],'Три дротики повз сектор 4'),'Промазав? Чекай','Число лишається тим самим. Спробуєш у наступному підході.'],
+ [T(['B','O'],['B'],[['фініш',14],['бул!',28,Y]],'Дротик у центрі'),'Закінчи булом','Пройшов 20? Влуч у центр і виграв.']],
+ deal:'<div class="deal"><h3>Є новачки?</h3><p>Домовтесь грати тільки до 10. Так швидше, і ніхто не засумує.</p></div>',
+ end:['Не рахується','Влучив, але не просунувся','Дивись тільки на свою ціль.',cell([
+ [KB(['N5'],['S12'],kt('5','≠ 12')),'Сусідній сектор','Потрібне саме твоє число.'],
+ [KB(['N8'],['S8'],kt('6','≠ 8')),'Перескочив','Через число стрибати не можна.'],
+ [KB(['B'],['B'],kt('12')),'Бул зарано','Він тільки після 20.'],
+ [KB(['N3'],['X3'],kt('0')),'У цифру','Треба в сам сектор, а не в чорне кільце.']])],
+ D:[['g','n','Подвійне чи потрійне перескакує числа?','У простому варіанті ні: будь-яке влучання дає один крок. Є швидкий варіант: подвійне два кроки, потрійне три. Дивіться налаштування гри.','','Варіант'],
+ ['g','n','Яка частина була потрібна?','Домовтесь до старту: будь-яка або тільки червоний центр. Планшет покаже, що зарахував.','','Домовтесь']]},
+shanghai:{n:'Шанхай',h:'Шанхай <mark>за хвилину</mark>',lead:'У кожному раунді одна ціль: спершу 1, потім 2, 3 і далі. Збирай очки або влучи «шанхай» і виграй одразу.',H:['S7','D7','T7'],foot:CLUB,
+ mid:['Шанхай','Одинарне, подвійне, потрійне',`<ul><li><h3>Це і є «шанхай»</h3>${svg(230,120,bd(60,60,56,['S7','D7','T7'])+tx(174,48,'×1 ×2 ×3',22,'#07140d','middle',900)+tx(174,78,'виграв!',20,'#07140d','middle',900),'Одинарне, подвійне і потрійне 7')}<p>Три дротики за один підхід в одне число: одинарне, подвійне і потрійне. Порядок будь-який. <b>Гра закінчується одразу.</b></p></li><li><h3>Раунди</h3>${chips(seq(1,7),2)}<p>Зазвичай грають 7 раундів, довга гра: 20.</p></li></ul>`],
+ steps:[[T(['N1'],['S1'],[['раунд 1',13],['ціль 1',20,Y]],'Сектор 1'),'Раунд дорівнює числу','У першому раунді всі кидають в 1, у другому в 2, у третьому в 3.'],
+ [T(['N3'],['T3','S3'],[['9 + 3',16],['+12',28,Y]],'Потрійна і одинарна 3'),'Рахуй тільки ціль','Одинарне дає саме число, подвійне вдвічі більше, потрійне втричі. Інші сектори: нуль.'],
+ [T(['N7'],['S7','D7','T7'],[['7+14+21',13],['шанхай!',17,Y]],'Одинарна, подвійна і потрійна 7'),'Лови «шанхай»','Усі три види за один підхід. Перемога, навіть якщо ти був останнім.'],
+ [T([],[],[['68 : 54',20],['перемога',14,Y]],'Рахунок 68 на 54'),'Або виграй за очками','Після останнього раунду перемагає той, у кого очок більше.']],
+ deal:'<div class="deal"><h3>Як упіймати «шанхай»</h3><p>Почни з потрійного: воно найважче. Не вийшло? Тоді просто збирай очки.</p></div>',
+ end:['Не рахується','Майже «шанхай»','Очки отримаєш, але гра триває.',cell([
+ [KB(['T5'],['T5','T5'],kt('T','T')),'Двічі те саме','Потрібні всі три різні види.'],
+ [KB(['S5','D12'],['S5','D12'],kt('5','≠ 12')),'Різні числа','Усі три дротики в число раунду.'],
+ [KB(['S5','T5'],['S5','T5','X5'],kt('2/3')),'Третій повз','За наступний підхід добрати не можна.'],
+ [KB(['B'],['B'],kt('0')),'Бул','У цій грі він нічого не дає.']])],
+ D:[['g','n','Рівний рахунок у кінці','Зіграйте ще один раунд або киньте по дротику в центр: хто ближче, той виграв.','','Домовтесь'],
+ ['g','n','Скільки раундів грати?','Коротка гра: числа 1–7. Довга: 1–20. Оберіть перед стартом.','','7 або 20']]},
+bobs27:{n:'Bob’s 27',h:'Bob’s 27 <mark>за хвилину</mark>',lead:'Гра на подвійні. Маєш 27 очок. Влучив у подвійне: плюс. Три промахи: мінус.',H:['D1'],foot:CLUB,
+ mid:['Очки','Ціль: тільки подвійні',`<ul>${li('Влучив: плюс',svg(230,120,bd(60,60,56,['D10'])+tx(174,72,'+20',36,'#07140d','middle',900),'Подвійна 10 дає плюс 20'),'Подвійна 10 дає +20. Влучив двічі: +40, тричі: +60.')}${li('Три промахи: мінус',svg(230,120,bd(60,60,56,['D10'])+tx(174,72,'−20',36,'#b3141b','middle',900),'Три промахи по подвійній 10: мінус 20'),'Жоден із трьох дротиків не влучив? Один раз віднімаємо вартість цілі.')}</ul>`],
+ steps:[[T(['D1'],['D1'],[['27 + 2',16],['= 29',22,Y]],'Дротик у подвійній 1'),'Почни з подвійної 1','Три дротики в одну ціль. На старті в тебе 27 очок.'],
+ [T(['D2'],['S2','S15','S17'],[['29 − 4',16],['= 25',22,Y]],'Три дротики повз подвійну 2'),'Далі подвійна 2','Після трьох дротиків ціль завжди наступна, влучив ти чи ні.'],
+ [T(['D20'],['D20'],[['D3 … D20',13],['+40',26,Y]],'Дротик у подвійній 20'),'Дійди до подвійної 20','Що далі, то дорожче: і плюс, і мінус.'],
+ [T(['B'],['B'],[['бул',16],['+50',28,Y]],'Дротик у центрі'),'Закінчи булом','Остання ціль: червоний центр. Виграє той, у кого більше очок.']],
+ deal:'<div class="deal"><h3>Навіщо це грати</h3><p>501 закінчують подвійним, і саме там усі застрягають. Ця гра вчить закривати.</p></div>',
+ end:['Виліт','Рахунок пішов у мінус','За класичними правилами гру закінчено. Є й легкий режим, де грають далі з мінусом.',cell([
+ [KB(['D5'],['S5','S12'],kt('8−10','= −2')),'Не вистачило очок','Менше нуля: вибув.'],
+ [KB(['D6'],['S6'],kt('0')),'Влучив в одинарне','Потрібне тільки вузьке зовнішнє кільце.'],
+ [KB(['D6'],['T6'],kt('0')),'Влучив у потрійне','Тут воно нічого не дає.'],
+ [KB(['B'],['O'],kt('25','0')),'Зелене кільце','На останній цілі рахується тільки червоний центр.']])],
+ D:[['g','n','Скільки очок максимум?','1437, якщо всі дротики влучать у ціль. Для новачка дійти до кінця вже успіх.','','1437'],
+ ['g','o','Можна грати одному?','Так, це чудове тренування. Спробуй побити свій рекорд.','']]},
+'121':{n:'121',h:'121 <mark>за хвилину</mark>',lead:'Тренування фінішу. Закрий 121 за дев’ять дротиків. Вийшло? Тепер 122.',H:['T20','T11','D14'],foot:CLUB,
+ mid:['Сходинки','Закрив: на очко вище',`<ul>${li('Закрив: +1',chips([121,122,123,124],1),'Наступна ціль на одне очко більша.')}${li('Не закрив: назад',chips([121,122,123,124],0),'Повертаєшся на 121 або на останню захищену сходинку, якщо вона є в налаштуваннях.')}</ul>`],
+ steps:[[T(['T20','T11','D14'],[],[['ціль',13],['121',34,Y]],'Ціль 121'),'Почни зі 121','Це твій рахунок. Його треба звести рівно до нуля.'],
+ [T([],['S20','S5','S1'],[['3 підходи',14],['9 дротиків',14,Y]],'Дев’ять дротиків'),'Маєш 9 дротиків','Тобто три підходи по три. Закрити можна й раніше.'],
+ [T(['D14'],['D14'],[['лишилось 28',11],['D14',26,Y]],'Дротик у подвійній 14'),'Закрий подвійним','Останній дротик: зовнішнє вузьке кільце або червоний центр.'],
+ [T([],[],[['121 ✓',18],['→ 122',24,Y]],'Після 121 іде 122'),'Піднімайся вище','Хто дійшов далі, той крутіший. Грай сам або по черзі з друзями.']],
+ win:['Новий рекорд!','Запам’ятай свою найвищу сходинку.'],
+ deal:'<div class="deal"><h3>Як закрити 121 за три дротики</h3><div class="ways"><p><b>60</b>T20</p><p><b>33</b>T11</p><p><b>28</b>D14</p></div><p>T: потрійне, D: подвійне.</p></div>',
+ end:['Невдача','Сходинка не зарахована','Починаєш спробу з нижчої цілі.',cell([
+ [KB([],['S20','S5','S1'],kt('9','✕')),'Дротики скінчились','Дев’ять кинув, а нуля немає.'],
+ [KB(['S20'],['S20'],kt('20','→ 0')),'Закрив одинарним','Потрібне подвійне або червоний центр.'],
+ [KB(['S19'],['S19'],kt('20','→ 1')),'Лишилась одиниця','Перебір: підхід згорів, але дротики витрачено.'],
+ [KB(['S20'],['S20'],kt('10−20','<0')),'Набрав забагато','Теж перебір.']])],
+ D:[['g','n','Що таке захищена сходинка?','Ціль, нижче якої вже не впадеш. Зазвичай її дають, якщо закрив за три дротики.','','Варіант'],
+ ['g','n','Важко? Почни нижче','Візьми за старт 41 або 61, якщо планшет дозволяє змінити ціль.','','Порада']]},
+killer:{n:'Кілер',h:'Кілер <mark>на виліт</mark>',lead:'Гра для компанії. У кожного своє число. Набери три життя, стань кілером і вибивай друзів.',H:['N20','N6','N11'],foot:CLUB,
+ mid:['Життя','Влучання дають і забирають життя',`<ul>${li('Твоє число: плюс життя',svg(230,120,bd(60,60,56,['N20'])+tx(174,72,'♥♥♥',32,'#b3141b'),'Своє число дає життя'),'Одинарне +1, подвійне +2, потрійне +3. Маєш три життя: <b>ти кілер</b>.')}${li('Чуже число: мінус життя',svg(230,120,bd(60,60,56,['N6'])+tx(174,72,'−♥',36,'#07140d'),'Чуже число забирає життя'),'Кілер забирає стільки ж: 1, 2 або 3. Поки ти не кілер, чужі числа нічого не дають.')}</ul>`],
+ steps:[[T(['N20','N6','N11'],['S20','S6','S11'],[['20 Оля',14],['6 Макс',14],['11 Ден',14]],'У кожного гравця своє число'),'Отримай своє число','Кинь один дротик слабшою рукою. Куди влучив, те число твоє. Зайняте? Кинь ще раз.'],
+ [T(['N20'],['S20','D20'],[['1 + 2 = 3',14],['ти кілер',16,Y]],'Одинарна і подвійна 20'),'Набери три життя','Влучай у своє число.'],
+ [T(['T6'],['T6'],[['Макс',15],['−3',32,Y]],'Дротик у потрійній 6'),'Вибивай інших','Тепер цілься в чужі числа.'],
+ [T(['N20'],[],[['лишився',13],['один',13],['перемога',15,Y]],'Лишився один гравець'),'Лишись останнім','Життя скінчились, а в тебе влучили ще раз: вибув. Останній виграв.']],
+ win:['Останній виграв!','Хто наступний кидає виклик?'],
+ deal:'<div class="deal"><h3>Скільки гравців?</h3><p>Найвеселіше від 3 до 8. Удвох теж можна, але без інтриги.</p></div>',
+ end:['Обережно','Так можна нашкодити собі','Кілер теж помиляється.',cell([
+ [KB(['N20'],['S20'],kt('−♥')),'Кілер влучив у своє','Втрачаєш життя.'],
+ [KB(['N20'],[],kt('♥♥','✕ ♥')),'Менше трьох життів','Ти вже не кілер. Добирай знову.'],
+ [KB(['N6'],['S6'],kt('0')),'Ще не кілер','Чуже число поки нічого не дає.'],
+ [KB(['N9'],['S9'],kt('0')),'Нічиє число','Просто промах.']])],
+ D:[['g','n','На планшеті інші правила','Кілер має багато варіантів: п’ять життів, тільки подвійні, випадкові числа. Грайте так, як показує планшет.','','Як там'],
+ ['g','o','Можна об’єднатися проти лідера?','Так, у цьому вся суть.','']]}
+};
+for(const k of HIDE)delete G[k];
+
+let cur,secs=[],now=-1;
+const gb=()=>Object.keys(G).sort((a,b)=>KEYS.indexOf(a)-KEYS.indexOf(b)).map(k=>`<button type="button" data-game="${k}" aria-pressed="${k==cur}">${G[k].n}</button>`).join('');
+const KEYS=['501','301','701','cricket','clock','shanghai','bobs27','121','killer'];
+const bull=(k,e)=>`<picture style="display:contents"><source media="(prefers-reduced-motion:reduce)" srcset="../img/${k}-s.webp"><img class="bull" src="../img/${k}.webp" width="256" height="256" alt=""${e?'':' loading="lazy"'}></picture>`;
+const hd=(t,k)=>`<div class="hd"><h2>${t}</h2>${bull(k)}</div>`;
+// Samsung Internet примусово перефарбовує сторінку в темній темі. Лише в ньому схеми малюються на canvas: його браузер не змінює.
+const SAM=/SamsungBrowser/i.test(navigator.userAgent);if(SAM)document.documentElement.classList.add('sam');
+const paint=(s,[x,y,w,h],css)=>new Promise((ok,no)=>{
+  const st=getComputedStyle(document.documentElement),k=Math.min(devicePixelRatio||1,3)*css/w,W=Math.round(w*k),H=Math.round(h*k),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.className='pic';c.getContext('2d').drawImage(im,0,0,W,H);ok(c)};im.onerror=no;
+  im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}">${s.replace(/var\((--[a-z]+)\)/g,(_,v)=>st.getPropertyValue(v).trim())}</svg>`)});
+const samsung=(root=$('page'))=>Promise.all([...root.querySelectorAll('svg[role=img]')].map(async e=>{try{
+  const [,,w,h]=e.getAttribute('viewBox').split(' ').map(Number),css=e.getBoundingClientRect().width||300;
+  const n=e.closest('.teams')?await paint(`<rect x="-8" y="-8" width="${w+16}" height="${h+16}" rx="12" fill="var(--acc)"/>`+e.innerHTML,[-8,-8,w+16,h+16],css):await paint(e.innerHTML,[0,0,w,h],css);
+  if(e.hasAttribute('aria-hidden'))n.setAttribute('aria-hidden','true');else{n.setAttribute('role','img');n.setAttribute('aria-label',e.getAttribute('aria-label')||'')}
+  e.replaceWith(n)}catch{}}));
+// ---- мішень, на яку можна натискати
+const Z=[['S','Одинарне ×1','Широкі поля. Скільки написано, стільки й очок.'],['D','Подвійне ×2','Вузьке кільце на краю мішені.'],['T','Потрійне ×3','Вузьке кільце посередині. Потрійна 20 дає 60.'],['C','Бул','Зелене кільце 25, червоний центр 50.']];
+const aimed=(H,p,t)=>{const b=$('bd');b.innerHTML=svg(300,300,`<rect width="300" height="300" rx="20" fill="var(--cloth)"/>${bd(150,150,142,H)}${p?dt(p[0],p[1],1.5,'#1a4fe0',40):''}`,'Мішень');if(t)$('pts').innerHTML=t;if(SAM)samsung(b)};
+const tap=e=>{const b=$('bd').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*300,y=(e.clientY-b.top)/b.height*300,r=Math.hypot(x-150,y-150)/142;
+  const n=N[Math.round((Math.atan2(y-150,x-150)*180/Math.PI+90+360)/18)%20];let z,t;
+  if(r<=R.b){z='B';t='<b>50</b>Бул, червоний центр'}else if(r<=R.o){z='O';t='<b>25</b>Зелене кільце була'}
+  else if(r>R.d1){t='<b>0</b>Повз зони очок'}
+  else{const q=r>=R.t0&&r<=R.t1?'T':r>=R.d0?'D':'S';z=q+n;t=`<b>${n*{S:1,D:2,T:3}[q]}</b>${{S:'Одинарна',D:'Подвійна',T:'Потрійна'}[q]} ${n}`}
+  aimed(z?[z]:[],[x,y],t);document.querySelectorAll('[data-z]').forEach(q=>q.setAttribute('aria-pressed',!!z&&(q.dataset.z==z[0]&&z.length>1||q.dataset.z=='C'&&z.length<2)))};
+const zone=i=>{const k=Z[i][0];aimed(k=='C'?['B','O']:[k],null,`<b>${['×1','×2','×3','25 / 50'][i]}</b>${Z[i][1].split(' ')[0]}`);document.querySelectorAll('[data-z]').forEach((q,j)=>q.setAttribute('aria-pressed',i==j))};
+const sec=(c,n,b)=>`<section class="${c}" data-n="${n}" tabindex="-1"><div class="in">${b}</div></section>`;
+const show=k=>{cur=k;const g=G[k],d=[...g.D,...D],keys=['g','k','p'];
+$('page').innerHTML=sec('hero',g.n,`<div><div class="top"><img class="logo" src="../img/logo.webp" width="640" height="346" alt="Pool Hall Buffalo">${bull('cool',1)}</div><div class="games">${gb()}</div><h1>${g.h}</h1><p class="lead">${g.lead}</p></div><div>${svg(300,300,bd(150,150,146,g.H),'Мішень, виділено потрібні зони')}</div>`)
++sec('','Мішень',`<h2>Скільки це очок?</h2><p class="lead">Торкнись мішені будь-де, і побачиш.</p><div class="rack"><div id="bd"></div><div class="how"><p id="pts" aria-live="polite"></p>${Z.map((z,i)=>`<button type="button" data-z="${z[0]}" aria-pressed="false"><b>${z[1]}</b>${z[2]}</button>`).join('')}</div></div>`)
++sec('teams',g.mid[0],`<h2>${g.mid[1]}</h2>${g.mid[2]}`)
++sec('','Як грати',`${hd('Як грати','omg')}<div class="steps">${g.steps.map(s=>`<article>${s[0]}<h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('')}</div><div class="win">${bull('trophy')}<div><h3>${(g.win||['Перемога!'])[0]}</h3><p>${(g.win||[0,'Ти чемпіон мішені. Даси суперникові реванш?'])[1]}</p></div></div>${g.deal}`)
++sec('lose',g.end[0],`${hd(g.end[1],'facepalm')}<p class="lead">${g.end[2]}</p>${g.end[3]}`)
++sec('foul','Нуль очок',`${hd('Кидок не рахується','angry')}${LINE}${FOUL}`)
++sec('','Планшет',`<h2>Рахує планшет</h2>${SCO}`)
++sec('','Є спір?',`${hd('Є спір?','shock')}<p class="lead">Знайди свою ситуацію і натисни.</p><div class="chips"><button type="button" data-k="" aria-pressed="true">Усі</button>${keys.map(q=>`<button type="button" data-k="${q}" aria-pressed="false">${GN[q]}</button>`).join('')}</div><div id="list">${d.map(x=>`<details data-g="${x[0]}"><summary><span>${x[2]}</span><i class="${x[1]}">${x[5]||V[x[1]]}</i></summary><div class="ans"${x[4]?'':' style="grid-template-columns:1fr"'}>${x[4].replace('aria-label=""','aria-hidden="true"')}<p>${x[3]}</p></div></details>`).join('')}</div><footer><img class="logo" src="../img/logo.webp" width="640" height="346" alt="Pool Hall Buffalo" loading="lazy">${g.foot}На турнірі останнє слово за суддею.<p><a href="../">Правила пулу</a></p><p>© 2027 Pool Hall Buffalo. Логотип, бик, оформлення й тексти сторінки належать клубу. Копіювати без дозволу заборонено.</p></footer>`);
+aimed(['T20'],at(150,150,142,'T20'),'<b>60</b>Потрійна 20');
+secs=[...document.querySelectorAll('main section')];now=-1;
+document.querySelector('dialog .games').innerHTML=gb();
+$('bar').innerHTML=secs.map(()=>'<i></i>').join('');
+$('menu').innerHTML=secs.map((s,i)=>`<button type="button" data-go="${i}">${i?s.dataset.n:'Початок'}</button>`).join('');spy();if(SAM)samsung()};
+const spy=()=>{let i=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)i=j});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  if(i===now)return;now=i;$('name').textContent=secs[i].dataset.n;$('prev').disabled=!i;$('next').disabled=i==secs.length-1;
+  [...$('bar').children].forEach((b,j)=>b.classList.toggle('on',j<=i));[...$('menu').children].forEach((b,j)=>b.setAttribute('aria-current',j==i))};
+const go=i=>{const s=secs[Math.max(0,Math.min(secs.length-1,i))];s.scrollIntoView();s.focus({preventScroll:true})};
+const shut=()=>$('sheet').close?$('sheet').close():$('sheet').removeAttribute('open');
+let tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;spy()})},{passive:true});addEventListener('resize',spy);
+const route=()=>{const k=location.hash.slice(1);if(G[k]&&k!=cur){show(k);scrollTo({top:0,behavior:'instant'})}};
+document.addEventListener('click',e=>{const b=e.target.closest('button'),q=b&&b.dataset;
+  if(e.target.closest('#bd'))return tap(e);
+  if(e.target===$('sheet'))return shut();if(!b)return;
+  if(q.game){shut();if(q.game!=cur){show(q.game);try{history.replaceState(null,'','#'+q.game)}catch{}}scrollTo({top:0,behavior:'instant'})}
+  else if(q.z)zone(Z.findIndex(z=>z[0]==q.z));
+  else if(q.go){shut();go(+q.go)}
+  else if('k' in q){for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b);for(const d of $('list').children)d.hidden=!!q.k&&d.dataset.g!==q.k}
+  else if(b.id=='prev')go(now-1);else if(b.id=='next')go(now+1);else if(b.id=='now')($('sheet').showModal?$('sheet').showModal():$('sheet').setAttribute('open',''));else if(b.id=='close')shut()});
+addEventListener('hashchange',route);route();if(!cur)show(KEYS.find(k=>G[k]));
+}
+</script>
+<!-- Лічильник заходів GoatCounter, без cookies. Дошки розрізняє ?d=1 і ?d=2 у QR -->
+<script data-goatcounter="https://buffalo-pool-hall.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
