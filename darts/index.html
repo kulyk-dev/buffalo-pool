@@ -76,6 +76,7 @@ canvas.pic{display:block;width:100%;height:auto}.hero .pic{max-width:380px;margi
 .sam #bar i{height:0;border-top:5px solid;background:none;opacity:.35}.sam #bar i.on{border-color:var(--acc);opacity:1}.sam .pl .lv i:not(.x){border:9px solid var(--acc)}
 .sam h1 mark,.sam .win{border:3px solid var(--mark)}.sam #next,.sam #menu button[aria-current=true],.sam .chips button[aria-pressed=true]{border:3px solid var(--acc)}
 /* Тільки дартс */
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.games button{font-size:clamp(13px,4vw,17px)}
 #bd{cursor:pointer;align-self:start}#pts{background:var(--mark);color:#0a0d0b;border-radius:16px;padding:12px 16px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:14px;min-height:72px}#pts b{font-size:40px;font-weight:900;line-height:1}
 .ways{display:grid;gap:8px;margin-top:12px}.ways p{margin:0;display:flex;gap:14px;align-items:center;font-weight:600}.ways b{flex:0 0 64px;text-align:center;border-radius:10px;padding:6px 0;background:var(--acc);color:var(--acc-ink);font-weight:900}
 #page .tab{position:relative;margin:18px 0 6px;max-width:460px}.tab .bull{display:block;width:34%;height:auto;margin:-4px 0 0 auto}.set{margin-top:6px}#page .sh{margin-top:34px;font-size:21px}.set{display:grid;gap:8px;margin-top:14px}.set p{background:var(--card);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.35}.set b{display:block;font-size:17px;color:var(--acc);margin-bottom:3px}@media(min-width:760px){.set{grid-template-columns:1fr 1fr}}
@@ -149,7 +150,7 @@ const card=(x,n,sc,cur,last)=>`<rect x="${x}" y="54" width="116" height="92" rx=
 const TABLET=svg(300,196,`<rect x="6" y="6" width="288" height="184" rx="22" fill="#0b0d12" stroke="#39404f" stroke-width="3"/><circle cx="150" cy="17" r="3.5" fill="#39404f"/><rect x="18" y="28" width="264" height="150" rx="12" fill="#062219"/>${tx(150,46,'501 · Double-out',11,'#a9c9bb')}${card(28,'Аліса','441',1,'−60')}${card(156,'Коля','501',0,'')}`,'Планшет біля дошки: очки Аліси та Колі');
 const SCO=()=>`<p class="lead">Біля кожної дошки стоїть планшет: камери бачать дротики й самі рахують очки. Тобі лишається кидати. Щось незрозуміло? Поклич персонал клубу, він підкаже й допоможе запустити гру.</p><div class="tab">${TABLET}${bull('aim')}</div><div class="set"><p><b>1. Обери гру</b>Вибери гру та гравців на планшеті й натисни Start Game. Не виходить? Персонал клубу допоможе.</p><p><b>2. Кидай</b>Очки рахує планшет. Рахувати самому не треба.</p><p><b>3. Щось не так?</b>Рахунок не той, планшет завис або щось незрозуміло? Поклич персонал клубу, він підкаже й налаштує.</p></div>`;
 // налаштування X01 на планшеті, назви як на екрані Scolia
-const SET=[['170 · 301 · 501 · своє число','Скільки очок на старті. В четверту клітинку впиши будь-яке число від 101 до 9999.'],
+const SET=[['170 · 301 · 501 · Будь-яке','Скільки очок на старті. В четверту клітинку впиши будь-яке число від 101 до 9999.'],
 ['Race To / Best Of','Race To 2: грай, доки хтось не виграє 2. Best Of 3: щонайбільше 3, для перемоги треба 2. Для Best Of бери непарне число, інакше може вийти нічия.'],
 ['Legs','Лег: одна гра до нуля.'],['Sets','Сет: кілька легів. Граєте недовго? Став 1 set.'],
 ['Single-out / Double-out / Master-out','Чим закінчувати: будь-чим, подвійним або подвійним чи потрійним.'],
@@ -299,7 +300,7 @@ killer:{n:'Кілер',h:'Кілер <mark>на виліт</mark>',lead:'Гра 
  ['g','o','Можна об’єднатися проти лідера?','Так, у цьому вся суть.','']]}
 };
 // «Своє»: четверта клітинка планшета, будь-яке число від 101 до 9999. Береться за основу гра 701 з іншою назвою та підписами
-G.custom=Object.assign({},G['701'],{n:'Своє',h:'Своє число <mark>за хвилину</mark>',lead:'Четверта клітинка планшета: впиши будь-яке число від 101 до 9999 і грай до нуля. Останній дротик: подвійне. У прикладах нижче стартове число 701.',
+G.custom=Object.assign({},G['701'],{n:'Будь-яке',h:'Будь-яке число <mark>за хвилину</mark>',lead:'Четверта клітинка планшета: впиши будь-яке число від 101 до 9999 і грай до нуля. Останній дротик: подвійне. У прикладах нижче стартове число 701.',
  D:G['701'].D.map(d=>d[2]=='За скільки дротиків можна виграти?'?['g','n','Яке число обрати?','Для короткої гри вистачить 200. Для довгої бери 1001 або більше. Менше 101 і більше 9999 планшет не прийме.','','101–9999']:d)});
 for(const k of HIDE)delete G[k];
 
