@@ -78,7 +78,7 @@ canvas.pic{display:block;width:100%;height:auto}.hero .pic{max-width:380px;margi
 /* Тільки дартс */
 #bd{cursor:pointer;align-self:start}#pts{background:var(--mark);color:#0a0d0b;border-radius:16px;padding:12px 16px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:14px;min-height:72px}#pts b{font-size:40px;font-weight:900;line-height:1}
 .ways{display:grid;gap:8px;margin-top:12px}.ways p{margin:0;display:flex;gap:14px;align-items:center;font-weight:600}.ways b{flex:0 0 64px;text-align:center;border-radius:10px;padding:6px 0;background:var(--acc);color:var(--acc-ink);font-weight:900}
-#page .sh{margin-top:34px;font-size:21px}.set{display:grid;gap:8px;margin-top:14px}.set p{background:var(--card);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.35}.set b{display:block;font-size:17px;color:var(--acc);margin-bottom:3px}@media(min-width:760px){.set{grid-template-columns:1fr 1fr}}
+#page .tab{position:relative;margin:18px 0 6px;max-width:460px}.tab .bull{display:block;width:34%;height:auto;margin:-4px 0 0 auto}.set{margin-top:6px}#page .sh{margin-top:34px;font-size:21px}.set{display:grid;gap:8px;margin-top:14px}.set p{background:var(--card);border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.35}.set b{display:block;font-size:17px;color:var(--acc);margin-bottom:3px}@media(min-width:760px){.set{grid-template-columns:1fr 1fr}}
 footer a{color:var(--acc)}.sam #pts{border:3px solid var(--mark)}
 </style></head><body>
 <main id="page"></main>
@@ -145,12 +145,9 @@ const FOUL=cell([
 [KB([],['S20','S5'])+arm(92,52),'Торкнувся дротика','Забрав чи поправив дротик у мішені: підхід закінчено.'],
 [[0,1,2,3].map(i=>dt(14,20+i*15,.9,i>2?'#8d99a6':DC[i],0)).join('')+X(84,65,7),'Четвертий дротик','За один підхід кидаємо тільки три.']]);
 const tab=(c,a,b='')=>`<rect x="14" y="12" width="92" height="60" rx="8" fill="#0b0d12"/><rect x="20" y="18" width="80" height="48" rx="4" fill="${c}"/>${tx(60,b?42:47,a,b?15:13,'#07140d','middle',900)}${b?tx(60,57,b,11,'#07140d'):''}`;
-const SCO=`<p class="lead">Камери Scolia бачать дротики й рахують очки самі. Тобі лишається кидати.</p>`+cell([
-[tab('#fff','501')+arm(92,64,-25),'Обери гру','На планшеті: гра, гравці, тип фінішу. Потім старт.'],
-[tab('#b9ee3c','Throw','кидай'),'Світиться Throw','Кидай три дротики. Інакше система їх не побачить.'],
-[tab('#ffed00','Takeout','забирай'),'Світиться Takeout','Забери всі дротики й відійди. Дочекайся знову Throw.'],
-[tab('#fff','20','→ 60')+arm(92,64,-25),'Рахунок не той?','Торкнись плитки з неправильним кидком і виправ.']])
-+`<div class="deal"><h3>Не заважай камерам</h3><p>Поки суперник кидає, стій позаду нього. Не чіпай мішень і світло навколо неї.</p></div>`;
+const card=(x,n,sc,cur,last)=>`<rect x="${x}" y="54" width="128" height="92" rx="14" fill="${cur?'#ffed00':'#0e3b2b'}" ${cur?'':'stroke="#1a7a58" stroke-width="2"'}/>${tx(x+64,78,n,15,cur?'#0a0d0b':'#fff')}${tx(x+64,122,sc,40,cur?'#0a0d0b':'#fff','middle',900)}${last?`<rect x="${x+34}" y="131" width="60" height="20" rx="10" fill="#0a0d0b"/>${tx(x+64,146,last,13,'#ffed00')}`:''}`;
+const TABLET=svg(300,196,`<rect x="6" y="6" width="288" height="184" rx="22" fill="#0b0d12" stroke="#39404f" stroke-width="3"/><circle cx="150" cy="17" r="3.5" fill="#39404f"/><rect x="18" y="28" width="264" height="150" rx="12" fill="#062219"/>${tx(150,46,'501 · Double-out',11,'#a9c9bb')}${card(26,'Аліса','441',1,'−60')}${card(162,'Коля','501',0,'')}`,'Планшет біля дошки: очки Аліси та Колі');
+const SCO=()=>`<p class="lead">Біля кожної дошки стоїть планшет: камери бачать дротики й самі рахують очки. Тобі лишається кидати. Щось незрозуміло? Поклич персонал клубу, він підкаже й допоможе запустити гру.</p><div class="tab">${TABLET}${bull('aim')}</div><div class="set"><p><b>1. Обери гру</b>Вибери гру та гравців на планшеті й натисни Start Game. Не виходить? Персонал клубу допоможе.</p><p><b>2. Кидай</b>Очки рахує планшет. Рахувати самому не треба.</p><p><b>3. Щось не так?</b>Рахунок не той, планшет завис або щось незрозуміло? Поклич персонал клубу, він підкаже й налаштує.</p></div>`;
 // налаштування X01 на планшеті, назви як на екрані Scolia
 const SET=[['170 · 301 · 501','Скільки очок на старті. В останню клітинку можна вписати своє число від 101.'],
 ['Race To / Best Of','Race To 2: грай, доки хтось не виграє 2. Best Of 3: щонайбільше 3, для перемоги треба 2. Для Best Of бери непарне число, інакше може вийти нічия.'],
@@ -158,21 +155,17 @@ const SET=[['170 · 301 · 501','Скільки очок на старті. В �
 ['Single-out / Double-out / Master-out','Чим закінчувати: будь-чим, подвійним або подвійним чи потрійним.'],
 ['Double-in','Увімкнено: рахунок піде лише після першого подвійного. Новачкам вимкнути.'],
 ['Pairs Mode','Гра парами.'],['Handicap','Фора для слабшого гравця.'],
-['Throw for bull','Кидок у центр: хто ближче, той починає. Поруч є вибір Distance-based (WDF): його можна не чіпати.'],
+['Throw for bull','Кидок у центр: хто ближче, той починає.'],
 ['Presets · Save as new preset','Збережи свої налаштування, наприклад «301, Single-out, 1 leg», і вмикай їх одним дотиком.'],
-['Board Info · Settings · Leave board','Службові кнопки справа вгорі. Leave board виходить з дошки, без потреби не тисни.'],
 ['Add guest','Додати гравця без реєстрації. Разом до 8 гравців.'],['Start Game','Усе готово, поїхали!']];
-const SETUP='<div class="set">'+SET.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join('')+'</div><div class="deal"><h3>Граєте вперше?</h3><p>Обери 301, Best Of, 1 set, 1 leg, Single-out. Double-in вимкнено.</p></div>';
+const SETUP='<div class="set">'+SET.map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join('')+'</div><div class="deal"><h3>Граєте вперше?</h3><p>Обери 301, Best Of, 1 set, 1 leg, Single-out. Double-in вимкнено. Не хочете розбиратись? Персонал клубу налаштує за вас.</p></div>';
 const V={f:'Не рахується',o:'Можна',n:'Залежить'},GN={g:'Гра',k:'Кидок',p:'Планшет'};
 // [група, тип, питання, відповідь, схема, своя позначка]
 const D=[
-['k','f','Дротик упав, поки я йшов до мішені','За правилами він має втриматися, доки ти його не забереш. Упав раніше: нуль. Планшет міг уже зарахувати кидок, тоді виправте рахунок.',''],
+['k','f','Дротик упав, поки я йшов до мішені','За правилами він має втриматися, доки ти його не забереш. Упав раніше: нуль. Планшет міг уже зарахувати кидок: тоді покличте персонал клубу.',''],
 ['k','o','Цілився в одне, влучив в інше','Рахується те, куди влучив. Називати кидок не треба.','','Рахується'],
 ['k','n','Дротик на межі двох секторів','Дивись, з якого боку дротинки зайшло вістря. Той сектор і рахуємо. Дротик до цього не витягай.',K(bd(60,118,108,['T20'])+dt(58,69,1,'#1a4fe0',30),''),'Де вістря'],
-['p','n','Планшет порахував неправильно','Торкнись плитки з кидком і вибери правильний. Виправляє той, хто створив гру, і тільки останній підхід гравця.','','Виправте'],
-['p','n','Дротик відскочив, а система мовчить','Так і має бути: вона сама допише нуль, коли забереш решту дротиків.','','Чекай'],
-['p','n','Забрав дротики, а досі Takeout','Перевір, що мішень порожня і ніхто не закриває камери. Не допомогло: поклич адміністратора.','','Чекай']];
-
+['p','n','Планшет порахував неправильно','Не сперечайтесь: покличте персонал клубу: виправлять рахунок на планшеті.','','Персонал']];
 // ---- 301 / 501 / 701
 const OUT={
  s:['Одинарний фініш','будь-яке влучання','S,D,T,B,O','На планшеті: Single-out. Останній дротик може влучити куди завгодно, аби вийшов рівно нуль.'],
@@ -341,7 +334,7 @@ $('page').innerHTML=sec('hero',g.n,`<div><div class="top"><img class="logo" src=
 +sec('','Як грати',`${hd('Як грати','omg')}<div class="steps">${g.steps.map(s=>`<article>${s[0]}<h3>${s[1]}</h3><p>${s[2]}</p></article>`).join('')}</div><div class="win">${bull('trophy')}<div><h3>${(g.win||['Перемога!'])[0]}</h3><p>${(g.win||[0,'Ти чемпіон мішені. Даси суперникові реванш?'])[1]}</p></div></div>${g.deal}`)
 +sec('lose',g.end[0],`${hd(g.end[1],'facepalm')}<p class="lead">${g.end[2]}</p>${g.end[3]}`)
 +sec('foul','Нуль очок',`${hd('Кидок не рахується','angry')}${LINE}${FOUL}`)
-+sec('','Планшет',`<h2>Рахує планшет</h2>${SCO}${+k&&k!='121'?'<h3 class="sh">Що означають кнопки</h3>'+SETUP:''}`)
++sec('','Планшет',`<h2>Рахує планшет</h2>${SCO()}${+k&&k!='121'?'<h3 class="sh">Що означають кнопки</h3>'+SETUP:''}`)
 +sec('','Є спір?',`${hd('Є спір?','shock')}<p class="lead">Знайди свою ситуацію і натисни.</p><div class="chips"><button type="button" data-k="" aria-pressed="true">Усі</button>${keys.map(q=>`<button type="button" data-k="${q}" aria-pressed="false">${GN[q]}</button>`).join('')}</div><div id="list">${d.map(x=>`<details data-g="${x[0]}"><summary><span>${x[2]}</span><i class="${x[1]}">${x[5]||V[x[1]]}</i></summary><div class="ans"${x[4]?'':' style="grid-template-columns:1fr"'}>${x[4].replace('aria-label=""','aria-hidden="true"')}<p>${x[3]}</p></div></details>`).join('')}</div><footer><img class="logo" src="../img/logo.webp" width="640" height="346" alt="Pool Hall Buffalo" loading="lazy">${g.foot}На турнірі останнє слово за суддею.<p><a href="../pool/">Правила пулу</a> · <a href="../">Вибір гри</a></p><p>© 2027 Pool Hall Buffalo. Логотип, бик, оформлення й тексти сторінки належать клубу. Копіювати без дозволу заборонено.</p></footer>`);
 aimed(['T20'],at(150,150,142,'T20'),'<b>60</b>Потрійна 20');
 secs=[...document.querySelectorAll('main section')];now=-1;
